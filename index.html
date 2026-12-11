@@ -1,0 +1,293 @@
+<!doctype html><html><head><meta charset='utf-8'><title>Uber $ per hour</title><style>
+@page { size: letter landscape; margin: 0.4in; }
+body { font: 15.5pt/1.45 -apple-system, Helvetica, Arial, sans-serif; color: #111; max-width: 100%; }
+h1 { font-size: 26pt; margin: 0 0 8pt; border-bottom: 3px solid #111; padding-bottom: 4pt; }
+h2 { font-size: 20pt; margin: 22pt 0 6pt; page-break-after: avoid; }
+h3 { font-size: 16.5pt; margin: 16pt 0 4pt; page-break-after: avoid; }
+p, li { margin: 4pt 0; } ul, ol { padding-left: 22pt; }
+table { border-collapse: collapse; width: 100%; margin: 8pt 0 12pt; font-size: 13.5pt; page-break-inside: avoid; }
+th, td { border: 1.5px solid #333; padding: 5pt 7pt; vertical-align: top; text-align: left; }
+th { background: #e8e8e8; } td:last-child, th:last-child { }
+code { font-family: Menlo, monospace; font-size: 12pt; background: #f1f1f1; padding: 0 3px; }
+hr { border: 0; border-top: 2px solid #999; margin: 14pt 0; }
+strong { color: #000; }
+td.box { font-size: 1.4em; line-height: 1; text-align: center; padding-left: 2pt; padding-right: 2pt; }
+/* LARGE PRINT for Jacob (needs +1.25 readers): Verdana (wide, open letters, clear digits), big type, white bold text on dark fills. */
+@page { size: letter landscape; margin: 0.3in; }
+body { font-family: Verdana, "Lucida Grande", Tahoma, sans-serif; font-size: 20pt; line-height: 1.25; color: #000; }
+h1 { font-size: 30pt; margin: 0 0 6pt; padding: 3pt 10pt; background: #0d47a1; color: #fff; border: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+p { margin: 4pt 0 6pt; }
+table { font-family: Verdana, "Lucida Grande", Tahoma, sans-serif; font-size: 20pt; margin: 4pt 0; }
+th { background: #0d47a1 !important; color: #fff !important; font-size: 19pt; padding: 3pt 8pt; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+td { padding: 2.5pt 8pt; border: 1.5px solid #000; font-weight: bold; line-height: 1.1; }
+th { border: 1.5px solid #000; }
+tr { page-break-inside: avoid; }
+td:first-child { white-space: nowrap; }
+.h1, .h2, .h3, .h4, .best, .weak, .thin, .off { display: block; margin: -2.5pt -8pt; padding: 2.5pt 8pt; text-align: center; color: #fff !important; font-weight: bold; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+p .h1, p .h2, p .h3, p .h4, p .best, p .weak, p .thin, p .off { display: inline-block; margin: 2pt 3pt; padding: 1pt 10pt; border-radius: 4pt; font-size: 17pt; }
+.h1 { background: #c62828; } .h2 { background: #b45309; } .h3 { background: #2e7d32; } .h4 { background: #1b5e20; }
+.best { background: #1565c0; } .weak { background: #880e4f; } .thin { background: #6d6d6d; font-style: italic; } .off { background: #37474f; }
+/* front week table: 8 columns */
+table:has(th:nth-child(8)) { font-size: 17pt; }
+table:has(th:nth-child(8)) td { padding: 1.5pt 6pt; } table:has(th:nth-child(8)) .h1, table:has(th:nth-child(8)) .h2, table:has(th:nth-child(8)) .h3, table:has(th:nth-child(8)) .h4, table:has(th:nth-child(8)) .thin, table:has(th:nth-child(8)) .off { margin: -1.5pt -6pt; padding: 1.5pt 6pt; }
+
+/* final sizes, each verified to fit one page: day + rank tables 19pt, front week table 16pt, schedule 17pt */
+table:has(th:nth-child(5)) { font-size: 19pt; }
+table:has(th:nth-child(5)) td { padding: 1pt 8pt; line-height: 1.05; }
+table:has(th:nth-child(5)) .h1, table:has(th:nth-child(5)) .h2, table:has(th:nth-child(5)) .h3, table:has(th:nth-child(5)) .h4, table:has(th:nth-child(5)) .best, table:has(th:nth-child(5)) .weak, table:has(th:nth-child(5)) .thin, table:has(th:nth-child(5)) .off { margin: -1pt -8pt; padding: 1pt 8pt; }
+table:has(th:nth-child(6)) { font-size: 17pt; }
+table:has(th:nth-child(8)) { font-size: 16pt; }
+table:has(th:nth-child(8)) td { padding: 1pt 6pt; line-height: 1.05; }
+h1 { font-size: 26pt; } p { font-size: 17pt; }
+/* largest sizes that keep each page to one page (measured) */
+table:has(th:nth-child(5)) { font-size: 21pt; }
+table:has(th:nth-child(6)) { font-size: 22pt; }
+table:has(th:nth-child(8)) { font-size: 18pt; }
+p { font-size: 19pt; }
+
+/* whole-cell colour: <td class="h4"> etc. (md-to-pdf turns a cell that holds only a colour chip into a coloured cell) */
+td.h1, td.h2, td.h3, td.h4, td.best, td.weak, td.thin, td.off { display: table-cell; margin: 0; padding: 1pt 8pt; text-align: center; vertical-align: middle; color: #fff !important; font-weight: bold; border-radius: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+td.h1 { background: #c62828; } td.h2 { background: #b45309; } td.h3 { background: #2e7d32; } td.h4 { background: #1b5e20; }
+td.best { background: #1565c0; } td.weak { background: #880e4f; } td.thin { background: #6d6d6d; font-style: italic; } td.off { background: #37474f; }
+td, th { vertical-align: middle; }
+</style></head><body><h1>Uber $ per hour</h1>
+<p>Uber pays about <strong>$25</strong> an hour on average. Take-home after charging and tax (estimate): <strong>$23</strong>. Target $2,900 to $3,300 a month.</p>
+<p><span class="h1">LOW</span> <span class="h2">LOW-MID</span> <span class="h3">HIGH-MID</span> <span class="h4">HIGH</span> <span class="thin">NOT ENOUGH DATA</span> <span class="off">SLEEP / OFF</span></p>
+<table>
+<tr><th>Hour</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Sat</th><th>Sun</th></tr>
+<tr><td>4–5 a.m.</td><td class="thin">$19</td><td class="h2">$24</td><td class="thin">$10</td><td class="h1">$21</td><td class="h4">$34</td><td class="thin">$15</td><td class="h1">$17</td></tr>
+<tr><td>5–6 a.m.</td><td class="h4">$29</td><td class="h1">$19</td><td class="h4">$30</td><td class="h3">$25</td><td class="h2">$24</td><td class="h4">$29</td><td class="h4">$37</td></tr>
+<tr><td>6–7 a.m.</td><td class="h4">$29</td><td class="h2">$24</td><td class="h3">$26</td><td class="h2">$24</td><td class="h2">$24</td><td class="h1">$22</td><td class="h2">$24</td></tr>
+<tr><td>7–8 a.m.</td><td class="h2">$24</td><td class="h3">$26</td><td class="h1">$22</td><td class="h3">$26</td><td class="h3">$25</td><td class="h2">$23</td><td class="h4">$28</td></tr>
+<tr><td>8–9 a.m.</td><td class="h2">$24</td><td class="h2">$23</td><td class="h4">$27</td><td class="h2">$24</td><td class="h2">$25</td><td class="h2">$24</td><td class="h4">$28</td></tr>
+<tr><td>9–10 a.m.</td><td class="h4">$27</td><td class="h1">$20</td><td class="h1">$21</td><td class="h3">$25</td><td class="h1">$23</td><td class="h3">$26</td><td class="h4">$28</td></tr>
+<tr><td>10–11 a.m.</td><td class="h3">$26</td><td class="h3">$25</td><td class="h4">$27</td><td class="h1">$21</td><td class="h4">$30</td><td class="h2">$24</td><td class="h3">$27</td></tr>
+<tr><td>11 a.m.–12 p.m.</td><td class="thin">$36</td><td class="h3">$25</td><td class="h1">$22</td><td class="h3">$26</td><td class="h2">$25</td><td class="thin">$17</td><td class="h2">$24</td></tr>
+<tr><td>12–1 p.m.</td><td class="thin">$21</td><td class="thin">$30</td><td class="thin">$20</td><td class="thin">$23</td><td class="thin">$11</td><td class="thin">$21</td><td class="h3">$26</td></tr>
+<tr><td>1–2 p.m.</td><td class="thin">$26</td><td class="thin">$16</td><td class="thin">$25</td><td class="thin">$30</td><td class="thin">$34</td><td class="thin">$21</td><td class="h1">$17</td></tr>
+<tr><td>2–3 p.m.</td><td class="thin">$19</td><td class="thin">$16</td><td class="thin">$24</td><td class="thin">$18</td><td class="thin">$14</td><td class="thin">$25</td><td class="h2">$23</td></tr>
+<tr><td>3–4 p.m.</td><td class="thin">$21</td><td class="thin">$22</td><td class="thin">$23</td><td class="thin">$27</td><td class="thin">$13</td><td class="h2">$24</td><td class="h1">$21</td></tr>
+<tr><td>4–5 p.m.</td><td class="thin">$27</td><td class="thin">$22</td><td class="thin">$42</td><td class="h3">$26</td><td class="thin">$29</td><td class="h4">$28</td><td class="h1">$22</td></tr>
+<tr><td>5–6 p.m.</td><td class="h3">$26</td><td class="h1">$22</td><td class="h4">$29</td><td class="h1">$21</td><td class="thin">$31</td><td class="thin">$30</td><td class="h1">$23</td></tr>
+<tr><td>6–7 p.m.</td><td class="h1">$21</td><td class="h3">$26</td><td class="h1">$22</td><td class="h3">$26</td><td class="off">OFF</td><td class="off">OFF</td><td class="h4">$29</td></tr>
+<tr><td>7–8 p.m.</td><td class="h2">$24</td><td class="h2">$24</td><td class="h1">$21</td><td class="h2">$23</td><td class="off">OFF</td><td class="off">OFF</td><td class="h4">$27</td></tr>
+<tr><td>8 p.m.–4 a.m.</td><td class="off">SLEEP</td><td class="off">SLEEP</td><td class="off">SLEEP</td><td class="off">SLEEP</td><td class="off">SLEEP</td><td class="off">SLEEP</td><td class="off">SLEEP</td></tr>
+</table>
+<div style="page-break-before:always"></div>
+<h1>My schedule</h1>
+<p><strong>30 hours a week.</strong> Sleep 8 p.m. to 4 a.m. Fri and Sat night off. Uber app should show these numbers.</p>
+<table>
+<tr><th>Day</th><th>Block 1</th><th>Block 2</th><th>Make today</th><th>Week so far</th><th>Take-home so far</th></tr>
+<tr><td>Monday</td><td class="h4">4–7 a.m.</td><td class="h4">10 a.m.–1 p.m.</td><td><strong>$153</strong></td><td><strong>$153</strong></td><td>$141</td></tr>
+<tr><td>Tuesday</td><td class="h3">10 a.m.–1 p.m.</td><td></td><td><strong>$69</strong></td><td><strong>$222</strong></td><td>$205</td></tr>
+<tr><td>Wednesday</td><td class="h3">5–8 a.m.</td><td class="h4">4–7 p.m.</td><td><strong>$145</strong></td><td><strong>$368</strong></td><td>$340</td></tr>
+<tr><td>Thursday</td><td></td><td></td><td>–</td><td><strong>$368</strong></td><td>$340</td></tr>
+<tr><td>Friday</td><td class="h3">4–7 a.m.</td><td class="h3">10 a.m.–1 p.m.</td><td><strong>$150</strong></td><td><strong>$517</strong></td><td>$478</td></tr>
+<tr><td>Saturday</td><td class="h4">3–6 p.m.</td><td></td><td><strong>$80</strong></td><td><strong>$597</strong></td><td>$551</td></tr>
+<tr><td>Sunday</td><td class="h4">5–8 a.m.</td><td class="h4">8–11 a.m.</td><td><strong>$156</strong></td><td><strong>$753</strong></td><td>$694</td></tr>
+</table>
+<p>Month: Uber pays about <strong>$3,274</strong>, take-home about <strong>$3,017</strong> (after charging and tax, estimate). "Make today" = hours x that weekday's measured average, not the best-hour rate, so it is not inflated by picking the best blocks. Car wear is NOT subtracted.</p>
+<div style="page-break-before:always"></div>
+<h1>Monday</h1>
+<p>Average <strong>$26</strong> an hour from Uber, take-home <strong>$23</strong>. <span class="h1">LOW</span> <span class="h2">LOW-MID</span> <span class="h3">HIGH-MID</span> <span class="h4">HIGH</span> <span class="thin">NOT ENOUGH DATA</span></p>
+<table>
+<tr><th>Hour</th><th>Uber pays</th><th>Take-home</th><th>Rides</th><th></th></tr>
+<tr><td>4–5 a.m.</td><td class="thin">$19</td><td class="thin">$18</td><td class="thin">1</td><td class="thin">few rides</td></tr>
+<tr><td class="h4">5–6 a.m.</td><td class="h4">$29</td><td class="h4">$26</td><td>17</td><td class="best">BEST</td></tr>
+<tr><td class="h4">6–7 a.m.</td><td class="h4">$29</td><td class="h4">$26</td><td>23</td><td class="best">BEST</td></tr>
+<tr><td class="h2">7–8 a.m.</td><td class="h2">$24</td><td class="h2">$22</td><td>30</td><td class="weak">WORST</td></tr>
+<tr><td class="h2">8–9 a.m.</td><td class="h2">$24</td><td class="h2">$22</td><td>22</td><td class="weak">WORST</td></tr>
+<tr><td class="h4">9–10 a.m.</td><td class="h4">$27</td><td class="h4">$25</td><td>22</td><td class="best">BEST</td></tr>
+<tr><td class="h3">10–11 a.m.</td><td class="h3">$26</td><td class="h3">$24</td><td>19</td><td></td></tr>
+<tr><td>11 a.m.–12 p.m.</td><td class="thin">$36</td><td class="thin">$31</td><td class="thin">7</td><td class="thin">few rides</td></tr>
+<tr><td>12–1 p.m.</td><td class="thin">$21</td><td class="thin">$20</td><td class="thin">2</td><td class="thin">few rides</td></tr>
+<tr><td>1–2 p.m.</td><td class="thin">$26</td><td class="thin">$24</td><td class="thin">5</td><td class="thin">few rides</td></tr>
+<tr><td>2–3 p.m.</td><td class="thin">$19</td><td class="thin">$17</td><td class="thin">4</td><td class="thin">few rides</td></tr>
+<tr><td>3–4 p.m.</td><td class="thin">$21</td><td class="thin">$20</td><td class="thin">5</td><td class="thin">few rides</td></tr>
+<tr><td>4–5 p.m.</td><td class="thin">$27</td><td class="thin">$25</td><td class="thin">3</td><td class="thin">few rides</td></tr>
+<tr><td class="h3">5–6 p.m.</td><td class="h3">$26</td><td class="h3">$24</td><td>15</td><td></td></tr>
+<tr><td class="h1">6–7 p.m.</td><td class="h1">$21</td><td class="h1">$20</td><td>30</td><td class="weak">WORST</td></tr>
+<tr><td class="h2">7–8 p.m.</td><td class="h2">$24</td><td class="h2">$22</td><td>21</td><td></td></tr>
+<tr><td>8 p.m.–4 a.m.</td><td class="off">SLEEP</td><td class="off">SLEEP</td><td class="off">SLEEP</td><td></td></tr>
+</table>
+<div style="page-break-before:always"></div>
+<h1>Tuesday</h1>
+<p>Average <strong>$23</strong> an hour from Uber, take-home <strong>$22</strong>. <span class="h1">LOW</span> <span class="h2">LOW-MID</span> <span class="h3">HIGH-MID</span> <span class="h4">HIGH</span> <span class="thin">NOT ENOUGH DATA</span></p>
+<table>
+<tr><th>Hour</th><th>Uber pays</th><th>Take-home</th><th>Rides</th><th></th></tr>
+<tr><td class="h2">4–5 a.m.</td><td class="h2">$24</td><td class="h2">$22</td><td>9</td><td></td></tr>
+<tr><td class="h1">5–6 a.m.</td><td class="h1">$19</td><td class="h1">$18</td><td>21</td><td class="weak">WORST</td></tr>
+<tr><td class="h2">6–7 a.m.</td><td class="h2">$24</td><td class="h2">$23</td><td>36</td><td></td></tr>
+<tr><td class="h3">7–8 a.m.</td><td class="h3">$26</td><td class="h3">$24</td><td>18</td><td class="best">BEST</td></tr>
+<tr><td class="h2">8–9 a.m.</td><td class="h2">$23</td><td class="h2">$21</td><td>39</td><td></td></tr>
+<tr><td class="h1">9–10 a.m.</td><td class="h1">$20</td><td class="h1">$19</td><td>27</td><td class="weak">WORST</td></tr>
+<tr><td class="h3">10–11 a.m.</td><td class="h3">$25</td><td class="h3">$23</td><td>22</td><td></td></tr>
+<tr><td class="h3">11 a.m.–12 p.m.</td><td class="h3">$25</td><td class="h3">$23</td><td>8</td><td class="best">BEST</td></tr>
+<tr><td>12–1 p.m.</td><td class="thin">$30</td><td class="thin">$26</td><td class="thin">6</td><td class="thin">few rides</td></tr>
+<tr><td>1–2 p.m.</td><td class="thin">$16</td><td class="thin">$15</td><td class="thin">2</td><td class="thin">few rides</td></tr>
+<tr><td>2–3 p.m.</td><td class="thin">$16</td><td class="thin">$14</td><td class="thin">6</td><td class="thin">few rides</td></tr>
+<tr><td>3–4 p.m.</td><td class="thin">$22</td><td class="thin">$20</td><td class="thin">9</td><td class="thin">few rides</td></tr>
+<tr><td>4–5 p.m.</td><td class="thin">$22</td><td class="thin">$21</td><td class="thin">9</td><td class="thin">few rides</td></tr>
+<tr><td class="h1">5–6 p.m.</td><td class="h1">$22</td><td class="h1">$21</td><td>12</td><td class="weak">WORST</td></tr>
+<tr><td class="h3">6–7 p.m.</td><td class="h3">$26</td><td class="h3">$24</td><td>22</td><td class="best">BEST</td></tr>
+<tr><td class="h2">7–8 p.m.</td><td class="h2">$24</td><td class="h2">$22</td><td>27</td><td></td></tr>
+<tr><td>8 p.m.–4 a.m.</td><td class="off">SLEEP</td><td class="off">SLEEP</td><td class="off">SLEEP</td><td></td></tr>
+</table>
+<div style="page-break-before:always"></div>
+<h1>Wednesday</h1>
+<p>Average <strong>$24</strong> an hour from Uber, take-home <strong>$22</strong>. <span class="h1">LOW</span> <span class="h2">LOW-MID</span> <span class="h3">HIGH-MID</span> <span class="h4">HIGH</span> <span class="thin">NOT ENOUGH DATA</span></p>
+<table>
+<tr><th>Hour</th><th>Uber pays</th><th>Take-home</th><th>Rides</th><th></th></tr>
+<tr><td>4–5 a.m.</td><td class="thin">$10</td><td class="thin">$9</td><td class="thin">4</td><td class="thin">few rides</td></tr>
+<tr><td class="h4">5–6 a.m.</td><td class="h4">$30</td><td class="h4">$27</td><td>29</td><td class="best">BEST</td></tr>
+<tr><td class="h3">6–7 a.m.</td><td class="h3">$26</td><td class="h3">$24</td><td>31</td><td></td></tr>
+<tr><td class="h1">7–8 a.m.</td><td class="h1">$22</td><td class="h1">$21</td><td>30</td><td class="weak">WORST</td></tr>
+<tr><td class="h4">8–9 a.m.</td><td class="h4">$27</td><td class="h4">$25</td><td>42</td><td></td></tr>
+<tr><td class="h1">9–10 a.m.</td><td class="h1">$21</td><td class="h1">$20</td><td>31</td><td class="weak">WORST</td></tr>
+<tr><td class="h4">10–11 a.m.</td><td class="h4">$27</td><td class="h4">$25</td><td>17</td><td class="best">BEST</td></tr>
+<tr><td class="h1">11 a.m.–12 p.m.</td><td class="h1">$22</td><td class="h1">$21</td><td>14</td><td></td></tr>
+<tr><td>12–1 p.m.</td><td class="thin">$20</td><td class="thin">$19</td><td class="thin">5</td><td class="thin">few rides</td></tr>
+<tr><td>1–2 p.m.</td><td class="thin">$25</td><td class="thin">$23</td><td class="thin">12</td><td class="thin">few rides</td></tr>
+<tr><td>2–3 p.m.</td><td class="thin">$24</td><td class="thin">$22</td><td class="thin">5</td><td class="thin">few rides</td></tr>
+<tr><td>3–4 p.m.</td><td class="thin">$23</td><td class="thin">$22</td><td class="thin">6</td><td class="thin">few rides</td></tr>
+<tr><td>4–5 p.m.</td><td class="thin">$42</td><td class="thin">$36</td><td class="thin">8</td><td class="thin">few rides</td></tr>
+<tr><td class="h4">5–6 p.m.</td><td class="h4">$29</td><td class="h4">$26</td><td>11</td><td class="best">BEST</td></tr>
+<tr><td class="h1">6–7 p.m.</td><td class="h1">$22</td><td class="h1">$21</td><td>23</td><td></td></tr>
+<tr><td class="h1">7–8 p.m.</td><td class="h1">$21</td><td class="h1">$20</td><td>35</td><td class="weak">WORST</td></tr>
+<tr><td>8 p.m.–4 a.m.</td><td class="off">SLEEP</td><td class="off">SLEEP</td><td class="off">SLEEP</td><td></td></tr>
+</table>
+<div style="page-break-before:always"></div>
+<h1>Thursday</h1>
+<p>Average <strong>$24</strong> an hour from Uber, take-home <strong>$22</strong>. <span class="h1">LOW</span> <span class="h2">LOW-MID</span> <span class="h3">HIGH-MID</span> <span class="h4">HIGH</span> <span class="thin">NOT ENOUGH DATA</span></p>
+<table>
+<tr><th>Hour</th><th>Uber pays</th><th>Take-home</th><th>Rides</th><th></th></tr>
+<tr><td class="h1">4–5 a.m.</td><td class="h1">$21</td><td class="h1">$19</td><td>11</td><td class="weak">WORST</td></tr>
+<tr><td class="h3">5–6 a.m.</td><td class="h3">$25</td><td class="h3">$23</td><td>24</td><td></td></tr>
+<tr><td class="h2">6–7 a.m.</td><td class="h2">$24</td><td class="h2">$22</td><td>31</td><td></td></tr>
+<tr><td class="h3">7–8 a.m.</td><td class="h3">$26</td><td class="h3">$24</td><td>19</td><td class="best">BEST</td></tr>
+<tr><td class="h2">8–9 a.m.</td><td class="h2">$24</td><td class="h2">$22</td><td>24</td><td></td></tr>
+<tr><td class="h3">9–10 a.m.</td><td class="h3">$25</td><td class="h3">$23</td><td>30</td><td></td></tr>
+<tr><td class="h1">10–11 a.m.</td><td class="h1">$21</td><td class="h1">$20</td><td>16</td><td class="weak">WORST</td></tr>
+<tr><td class="h3">11 a.m.–12 p.m.</td><td class="h3">$26</td><td class="h3">$24</td><td>8</td><td></td></tr>
+<tr><td>12–1 p.m.</td><td class="thin">$23</td><td class="thin">$21</td><td class="thin">6</td><td class="thin">few rides</td></tr>
+<tr><td>1–2 p.m.</td><td class="thin">$30</td><td class="thin">$27</td><td class="thin">2</td><td class="thin">few rides</td></tr>
+<tr><td>2–3 p.m.</td><td class="thin">$18</td><td class="thin">$17</td><td class="thin">3</td><td class="thin">few rides</td></tr>
+<tr><td>3–4 p.m.</td><td class="thin">$27</td><td class="thin">$25</td><td class="thin">9</td><td class="thin">few rides</td></tr>
+<tr><td class="h3">4–5 p.m.</td><td class="h3">$26</td><td class="h3">$24</td><td>18</td><td class="best">BEST</td></tr>
+<tr><td class="h1">5–6 p.m.</td><td class="h1">$21</td><td class="h1">$20</td><td>13</td><td class="weak">WORST</td></tr>
+<tr><td class="h3">6–7 p.m.</td><td class="h3">$26</td><td class="h3">$24</td><td>30</td><td class="best">BEST</td></tr>
+<tr><td class="h2">7–8 p.m.</td><td class="h2">$23</td><td class="h2">$22</td><td>35</td><td></td></tr>
+<tr><td>8 p.m.–4 a.m.</td><td class="off">SLEEP</td><td class="off">SLEEP</td><td class="off">SLEEP</td><td></td></tr>
+</table>
+<div style="page-break-before:always"></div>
+<h1>Friday</h1>
+<p>Average <strong>$25</strong> an hour from Uber, take-home <strong>$23</strong>. <span class="h1">LOW</span> <span class="h2">LOW-MID</span> <span class="h3">HIGH-MID</span> <span class="h4">HIGH</span> <span class="thin">NOT ENOUGH DATA</span></p>
+<table>
+<tr><th>Hour</th><th>Uber pays</th><th>Take-home</th><th>Rides</th><th></th></tr>
+<tr><td class="h4">4–5 a.m.</td><td class="h4">$34</td><td class="h4">$30</td><td>12</td><td class="best">BEST</td></tr>
+<tr><td class="h2">5–6 a.m.</td><td class="h2">$24</td><td class="h2">$23</td><td>24</td><td class="weak">WORST</td></tr>
+<tr><td class="h2">6–7 a.m.</td><td class="h2">$24</td><td class="h2">$22</td><td>27</td><td class="weak">WORST</td></tr>
+<tr><td class="h3">7–8 a.m.</td><td class="h3">$25</td><td class="h3">$23</td><td>38</td><td class="best">BEST</td></tr>
+<tr><td class="h2">8–9 a.m.</td><td class="h2">$25</td><td class="h2">$23</td><td>32</td><td></td></tr>
+<tr><td class="h1">9–10 a.m.</td><td class="h1">$23</td><td class="h1">$21</td><td>23</td><td class="weak">WORST</td></tr>
+<tr><td class="h4">10–11 a.m.</td><td class="h4">$30</td><td class="h4">$27</td><td>22</td><td class="best">BEST</td></tr>
+<tr><td class="h2">11 a.m.–12 p.m.</td><td class="h2">$25</td><td class="h2">$23</td><td>11</td><td></td></tr>
+<tr><td>12–1 p.m.</td><td class="thin">$11</td><td class="thin">$10</td><td class="thin">3</td><td class="thin">few rides</td></tr>
+<tr><td>1–2 p.m.</td><td class="thin">$34</td><td class="thin">$29</td><td class="thin">10</td><td class="thin">few rides</td></tr>
+<tr><td>2–3 p.m.</td><td class="thin">$14</td><td class="thin">$13</td><td class="thin">3</td><td class="thin">few rides</td></tr>
+<tr><td>3–4 p.m.</td><td class="thin">$13</td><td class="thin">$12</td><td class="thin">3</td><td class="thin">few rides</td></tr>
+<tr><td>4–5 p.m.</td><td class="thin">$29</td><td class="thin">$26</td><td class="thin">4</td><td class="thin">few rides</td></tr>
+<tr><td>5–6 p.m.</td><td class="thin">$31</td><td class="thin">$28</td><td class="thin">5</td><td class="thin">few rides</td></tr>
+<tr><td>6–7 p.m.</td><td class="off">OFF</td><td class="off">OFF</td><td class="off">OFF</td><td></td></tr>
+<tr><td>7–8 p.m.</td><td class="off">OFF</td><td class="off">OFF</td><td class="off">OFF</td><td></td></tr>
+<tr><td>8 p.m.–4 a.m.</td><td class="off">SLEEP</td><td class="off">SLEEP</td><td class="off">SLEEP</td><td></td></tr>
+</table>
+<div style="page-break-before:always"></div>
+<h1>Saturday</h1>
+<p>Average <strong>$27</strong> an hour from Uber, take-home <strong>$24</strong>. <span class="h1">LOW</span> <span class="h2">LOW-MID</span> <span class="h3">HIGH-MID</span> <span class="h4">HIGH</span> <span class="thin">NOT ENOUGH DATA</span></p>
+<table>
+<tr><th>Hour</th><th>Uber pays</th><th>Take-home</th><th>Rides</th><th></th></tr>
+<tr><td>4–5 a.m.</td><td class="thin">$15</td><td class="thin">$14</td><td class="thin">3</td><td class="thin">few rides</td></tr>
+<tr><td class="h4">5–6 a.m.</td><td class="h4">$29</td><td class="h4">$26</td><td>23</td><td class="best">BEST</td></tr>
+<tr><td class="h1">6–7 a.m.</td><td class="h1">$22</td><td class="h1">$21</td><td>21</td><td class="weak">WORST</td></tr>
+<tr><td class="h2">7–8 a.m.</td><td class="h2">$23</td><td class="h2">$21</td><td>26</td><td class="weak">WORST</td></tr>
+<tr><td class="h2">8–9 a.m.</td><td class="h2">$24</td><td class="h2">$22</td><td>23</td><td></td></tr>
+<tr><td class="h3">9–10 a.m.</td><td class="h3">$26</td><td class="h3">$24</td><td>33</td><td class="best">BEST</td></tr>
+<tr><td class="h2">10–11 a.m.</td><td class="h2">$24</td><td class="h2">$22</td><td>19</td><td class="weak">WORST</td></tr>
+<tr><td>11 a.m.–12 p.m.</td><td class="thin">$17</td><td class="thin">$16</td><td class="thin">6</td><td class="thin">few rides</td></tr>
+<tr><td>12–1 p.m.</td><td class="thin">$21</td><td class="thin">$20</td><td class="thin">8</td><td class="thin">few rides</td></tr>
+<tr><td>1–2 p.m.</td><td class="thin">$21</td><td class="thin">$19</td><td class="thin">6</td><td class="thin">few rides</td></tr>
+<tr><td>2–3 p.m.</td><td class="thin">$25</td><td class="thin">$23</td><td class="thin">14</td><td class="thin">few rides</td></tr>
+<tr><td class="h2">3–4 p.m.</td><td class="h2">$24</td><td class="h2">$22</td><td>21</td><td></td></tr>
+<tr><td class="h4">4–5 p.m.</td><td class="h4">$28</td><td class="h4">$26</td><td>13</td><td class="best">BEST</td></tr>
+<tr><td>5–6 p.m.</td><td class="thin">$30</td><td class="thin">$27</td><td class="thin">9</td><td class="thin">few rides</td></tr>
+<tr><td>6–7 p.m.</td><td class="off">OFF</td><td class="off">OFF</td><td class="off">OFF</td><td></td></tr>
+<tr><td>7–8 p.m.</td><td class="off">OFF</td><td class="off">OFF</td><td class="off">OFF</td><td></td></tr>
+<tr><td>8 p.m.–4 a.m.</td><td class="off">SLEEP</td><td class="off">SLEEP</td><td class="off">SLEEP</td><td></td></tr>
+</table>
+<div style="page-break-before:always"></div>
+<h1>Sunday</h1>
+<p>Average <strong>$26</strong> an hour from Uber, take-home <strong>$24</strong>. <span class="h1">LOW</span> <span class="h2">LOW-MID</span> <span class="h3">HIGH-MID</span> <span class="h4">HIGH</span> <span class="thin">NOT ENOUGH DATA</span></p>
+<table>
+<tr><th>Hour</th><th>Uber pays</th><th>Take-home</th><th>Rides</th><th></th></tr>
+<tr><td class="h1">4–5 a.m.</td><td class="h1">$17</td><td class="h1">$15</td><td>9</td><td class="weak">WORST</td></tr>
+<tr><td class="h4">5–6 a.m.</td><td class="h4">$37</td><td class="h4">$32</td><td>21</td><td class="best">BEST</td></tr>
+<tr><td class="h2">6–7 a.m.</td><td class="h2">$24</td><td class="h2">$22</td><td>24</td><td></td></tr>
+<tr><td class="h4">7–8 a.m.</td><td class="h4">$28</td><td class="h4">$25</td><td>39</td><td></td></tr>
+<tr><td class="h4">8–9 a.m.</td><td class="h4">$28</td><td class="h4">$25</td><td>35</td><td class="best">BEST</td></tr>
+<tr><td class="h4">9–10 a.m.</td><td class="h4">$28</td><td class="h4">$25</td><td>50</td><td></td></tr>
+<tr><td class="h3">10–11 a.m.</td><td class="h3">$27</td><td class="h3">$24</td><td>23</td><td></td></tr>
+<tr><td class="h2">11 a.m.–12 p.m.</td><td class="h2">$24</td><td class="h2">$22</td><td>23</td><td></td></tr>
+<tr><td class="h3">12–1 p.m.</td><td class="h3">$26</td><td class="h3">$24</td><td>12</td><td></td></tr>
+<tr><td class="h1">1–2 p.m.</td><td class="h1">$17</td><td class="h1">$16</td><td>10</td><td class="weak">WORST</td></tr>
+<tr><td class="h2">2–3 p.m.</td><td class="h2">$23</td><td class="h2">$22</td><td>16</td><td></td></tr>
+<tr><td class="h1">3–4 p.m.</td><td class="h1">$21</td><td class="h1">$20</td><td>20</td><td class="weak">WORST</td></tr>
+<tr><td class="h1">4–5 p.m.</td><td class="h1">$22</td><td class="h1">$20</td><td>14</td><td></td></tr>
+<tr><td class="h1">5–6 p.m.</td><td class="h1">$23</td><td class="h1">$21</td><td>17</td><td></td></tr>
+<tr><td class="h4">6–7 p.m.</td><td class="h4">$29</td><td class="h4">$26</td><td>24</td><td class="best">BEST</td></tr>
+<tr><td class="h4">7–8 p.m.</td><td class="h4">$27</td><td class="h4">$25</td><td>19</td><td></td></tr>
+<tr><td>8 p.m.–4 a.m.</td><td class="off">SLEEP</td><td class="off">SLEEP</td><td class="off">SLEEP</td><td></td></tr>
+</table>
+<div style="page-break-before:always"></div>
+<h1>Best 32 hours of the week</h1>
+<p>Pays <strong>$27</strong> an hour, take-home about <strong>$25</strong>. Sleep and Fri/Sat night off. Chosen after seeing the data, so the real edge is smaller (check: $24 vs $24 for all hours).</p>
+<table>
+<tr><th>#</th><th>Day</th><th>Hour</th><th>Uber pays</th><th>Take-home</th></tr>
+<tr><td class="best">1</td><td>Sunday</td><td class="h4">5–6 a.m.</td><td class="h4">$37</td><td class="h4">$32</td></tr>
+<tr><td class="best">2</td><td>Friday</td><td class="h4">4–5 a.m.</td><td class="h4">$34</td><td class="h4">$30</td></tr>
+<tr><td class="best">3</td><td>Wednesday</td><td class="h4">5–6 a.m.</td><td class="h4">$30</td><td class="h4">$27</td></tr>
+<tr><td class="best">4</td><td>Friday</td><td class="h4">10–11 a.m.</td><td class="h4">$30</td><td class="h4">$27</td></tr>
+<tr><td class="best">5</td><td>Sunday</td><td class="h4">6–7 p.m.</td><td class="h4">$29</td><td class="h4">$26</td></tr>
+<tr><td class="best">6</td><td>Wednesday</td><td class="h4">5–6 p.m.</td><td class="h4">$29</td><td class="h4">$26</td></tr>
+<tr><td class="best">7</td><td>Saturday</td><td class="h4">5–6 a.m.</td><td class="h4">$29</td><td class="h4">$26</td></tr>
+<tr><td class="best">8</td><td>Monday</td><td class="h4">6–7 a.m.</td><td class="h4">$29</td><td class="h4">$26</td></tr>
+<tr><td>9</td><td>Monday</td><td class="h4">5–6 a.m.</td><td class="h4">$29</td><td class="h4">$26</td></tr>
+<tr><td>10</td><td>Saturday</td><td class="h4">4–5 p.m.</td><td class="h4">$28</td><td class="h4">$26</td></tr>
+<tr><td>11</td><td>Sunday</td><td class="h4">8–9 a.m.</td><td class="h4">$28</td><td class="h4">$25</td></tr>
+<tr><td>12</td><td>Sunday</td><td class="h4">9–10 a.m.</td><td class="h4">$28</td><td class="h4">$25</td></tr>
+<tr><td>13</td><td>Sunday</td><td class="h4">7–8 a.m.</td><td class="h4">$28</td><td class="h4">$25</td></tr>
+<tr><td>14</td><td>Wednesday</td><td class="h4">10–11 a.m.</td><td class="h4">$27</td><td class="h4">$25</td></tr>
+<tr><td>15</td><td>Sunday</td><td class="h4">7–8 p.m.</td><td class="h4">$27</td><td class="h4">$25</td></tr>
+<tr><td>16</td><td>Monday</td><td class="h4">9–10 a.m.</td><td class="h4">$27</td><td class="h4">$25</td></tr>
+</table>
+<div style="page-break-before:always"></div>
+<h1>Best 32 hours, continued</h1>
+<table>
+<tr><th>#</th><th>Day</th><th>Hour</th><th>Uber pays</th><th>Take-home</th></tr>
+<tr><td>17</td><td>Wednesday</td><td class="h4">8–9 a.m.</td><td class="h4">$27</td><td class="h4">$25</td></tr>
+<tr><td>18</td><td>Sunday</td><td class="h3">10–11 a.m.</td><td class="h3">$27</td><td class="h3">$24</td></tr>
+<tr><td>19</td><td>Thursday</td><td class="h3">7–8 a.m.</td><td class="h3">$26</td><td class="h3">$24</td></tr>
+<tr><td>20</td><td>Tuesday</td><td class="h3">6–7 p.m.</td><td class="h3">$26</td><td class="h3">$24</td></tr>
+<tr><td>21</td><td>Thursday</td><td class="h3">4–5 p.m.</td><td class="h3">$26</td><td class="h3">$24</td></tr>
+<tr><td>22</td><td>Thursday</td><td class="h3">6–7 p.m.</td><td class="h3">$26</td><td class="h3">$24</td></tr>
+<tr><td>23</td><td>Thursday</td><td class="h3">11 a.m.–12 p.m.</td><td class="h3">$26</td><td class="h3">$24</td></tr>
+<tr><td>24</td><td>Wednesday</td><td class="h3">6–7 a.m.</td><td class="h3">$26</td><td class="h3">$24</td></tr>
+<tr><td>25</td><td>Monday</td><td class="h3">10–11 a.m.</td><td class="h3">$26</td><td class="h3">$24</td></tr>
+<tr><td>26</td><td>Tuesday</td><td class="h3">7–8 a.m.</td><td class="h3">$26</td><td class="h3">$24</td></tr>
+<tr><td>27</td><td>Saturday</td><td class="h3">9–10 a.m.</td><td class="h3">$26</td><td class="h3">$24</td></tr>
+<tr><td>28</td><td>Sunday</td><td class="h3">12–1 p.m.</td><td class="h3">$26</td><td class="h3">$24</td></tr>
+<tr><td>29</td><td>Monday</td><td class="h3">5–6 p.m.</td><td class="h3">$26</td><td class="h3">$24</td></tr>
+<tr><td>30</td><td>Friday</td><td class="h3">7–8 a.m.</td><td class="h3">$25</td><td class="h3">$23</td></tr>
+<tr><td>31</td><td>Tuesday</td><td class="h3">11 a.m.–12 p.m.</td><td class="h3">$25</td><td class="h3">$23</td></tr>
+<tr><td>32</td><td>Thursday</td><td class="h3">5–6 a.m.</td><td class="h3">$25</td><td class="h3">$23</td></tr>
+</table></body></html>
